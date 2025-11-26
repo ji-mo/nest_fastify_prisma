@@ -1,0 +1,28 @@
+services:
+  mysql:
+    image: mysql:8.0
+    # 为正在运行的容器自定义名称
+    container_name: nestjs_prisma_mysql
+    # 设置环境变量，这些变量会在容器内部生效
+    environment:
+      # 设置 MySQL root 用户的密码
+      MYSQL_ROOT_PASSWORD: 135781012
+      # 创建一个新的数据库
+      MYSQL_DATABASE: mysql_db
+    # 将容器内部的端口映射到宿主机的端口，格式："宿主端口:容器端口"
+    # 这里将容器内MySQL默认的3306端口映射到宿主机的3307端口（避免与宿主机可能已运行的MySQL冲突）
+    ports:
+      - "3307:3306"
+    volumes:
+      # 'mysql_dev_data'是卷名，'/var/lib/mysql'是MySQL在容器内存储数据的默认路径
+      - mysql_dev_data:/var/lib/mysql
+    # 在这里添加命令参数
+    command:
+      # 设置 MySQL 服务器的默认身份验证插件
+      # - "--default-authentication-plugin=mysql_native_password"
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+
+# 存储卷声明
+volumes:
+  mysql_dev_data:
