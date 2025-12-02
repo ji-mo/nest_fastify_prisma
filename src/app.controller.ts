@@ -6,12 +6,12 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get('checkHealth')
-  checkHealth() {
+  checkHealth(): string {
     return this.appService.checkHealth();
   }
 
   @Get('ping')
-  ping() {
+  ping(): Promise<string> {
     return this.appService.ping();
   }
 }

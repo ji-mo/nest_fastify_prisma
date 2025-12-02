@@ -25,8 +25,11 @@ model Users {
   userName   String   @map("user_name") @db.VarChar(50)
   userId     String   @unique @map("user_id") @db.VarChar(32) // 通常为 uuid/雪花ID，固定长度更快
   phone      String?  @unique @db.VarChar(20)
+  password   String   @db.VarChar(120) // 这里的 100 是为了存储加密后的 Hash 值，不是原始密码长度
   createTime DateTime @default(now()) @map("create_time")
   // posts Post[]
+
+  @@map("users") // 建议显式映射表名
 }
 
 // model Post {
